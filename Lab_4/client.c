@@ -28,34 +28,32 @@ int main(){
 
 while (1)
 {
-       int n = read(sock, buffer, sizeof(buffer) - 1);
-
-    if (n <= 0) {
-        printf("Server disconnected.\n");
-        break;
-    }
-
+    //user input
     printf("\n Enter reg no:");
-
+    
     fgets(reg_no, BUFFER_SIZE, stdin);
     reg_no[strcspn(reg_no, "\n")]=0;
-    
-   
-    
+
+
+        if(strcmp(reg_no, "Bye")==0){
+        printf("Conection closed.\n");
+        break;
+    }
     
     send(sock, reg_no, strlen(reg_no), 0);
 
 
-    if(strcmp(reg_no, "Bye")==0){
-        printf("Conection closed.\n");
-        break;
-    }
+    int n = read(sock, buffer, sizeof(buffer) - 1);
 
-    memset(buffer, 0, BUFFER_SIZE);
-    read(sock, buffer, BUFFER_SIZE);
+ if (n <= 0) {
+     printf("Server disconnected.\n");
+     break;
+ }
+   
 
-    printf("server response: %s\n", buffer);
+ buffer[n] = '\0';
 
+    printf("Server response: %s\n", buffer);
 
     
     
